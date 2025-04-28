@@ -1,0 +1,45 @@
+.loading_overlay {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  max-width: 370px;
+  transform: translate(-50%, -50%);
+  z-index: 20px;
+  /* height: 100%; */
+  /* background-color: rgba(255, 255, 255, 0.7); */
+  background-color: white;
+  overflow: hidden;
+  border-radius: 8px;
+  text-align: center !important;
+}
+.loading_overlay img {
+  max-width: 100%;
+}
+.loading_overlay p {
+  font-weight: 700;
+  transition: all 0.3s ease-in-out;
+}
+#loading_text_name {
+  font-weight: 500;
+  color: #323232;
+  font-size: 14px;
+}
+
+@media only screen and (max-width: 878px) {
+  .loading_overlay {
+    width: 80%;
+    text-align: center !important;
+  }
+  .loading_overlay p {
+    font-size: 14px;
+  }
+  .loading_overlay img {
+    width: 90%;
+  }
+}

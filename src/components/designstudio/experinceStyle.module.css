@@ -1,0 +1,197 @@
+.popup {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  text-align: center;
+  width: 280px;
+  /* width: auto; */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 40;
+}
+
+/* #userTypePopup {
+    display: block !important;
+  } */
+.popup h2 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #333;
+  font-weight: 600;
+}
+.popup p {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #555;
+}
+.feedback_options {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+.feedback_options li {
+  margin: 10px 0;
+  /* display: flex;
+    flex-direction: column; */
+  /* align-items: center; */
+}
+.feedback_options input {
+  appearance: none;
+  background-color: #fff;
+  border: 2px solid #fa6f40;
+  border-radius: 4px;
+  cursor: pointer;
+  height: 18px;
+  width: 18px;
+  vertical-align: middle;
+  margin-right: 10px;
+  position: relative;
+  outline: none;
+}
+.feedback_options .selected_input {
+  background-color: #fa6f40;
+}
+.feedback_options .selected_input::after {
+  content: '✔';
+  font-size: 14px;
+  color: #fff;
+  position: absolute;
+  top: 50%;
+  left: 58%;
+  transform: translate(-50%, -50%);
+}
+
+.feedback_options input[type='checkbox']:checked {
+  background-color: #fa6f40;
+}
+.feedback_options input[type='checkbox']:checked::after {
+  content: '✔';
+  font-size: 14px;
+  color: #fff;
+  position: absolute;
+  top: 50%;
+  left: 58%;
+  transform: translate(-50%, -50%);
+}
+.feedback_options label {
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+}
+.submit_button {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px;
+  background: linear-gradient(90deg, #f87a48, #6f19bb);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.3s;
+}
+.submit_button:hover {
+  transform: scale(1.05);
+}
+.close_btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #aaa;
+}
+.comment_box {
+  width: 100%;
+  padding: 8px;
+  margin-top: 10px;
+  border: 1px solid #bdc3c7;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #333;
+  outline: none;
+}
+.show_comment_box {
+  display: block !important;
+}
+
+.youtube_popup {
+  position: absolute;
+  max-height: 450px;
+  align-items: center;
+  justify-content: center;
+  left: 50%;
+  top: 53%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+}
+.youtube_video_container {
+  position: relative;
+  /* background-color: #ffffffd3; */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  background-color: white;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+}
+.youtube_popup iframe {
+  width: 100%;
+  min-width: 380px;
+  border-radius: 10px;
+  margin-top: 1rem;
+}
+.youtube_popup_title {
+  margin-top: 1rem;
+  font-weight: 600;
+  font-size: 17px;
+}
+.youtube_popup_desc {
+  font-weight: 400;
+  font-size: 15px;
+  color: rgb(56, 56, 56);
+}
+.youtube_popup a {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 6px;
+  color: white;
+  /* font-weight: 500; */
+  padding: 0.35rem 0.65rem;
+  background: linear-gradient(to right, #6f19bb, #f87a48);
+  border: none;
+}
+.youtube_popup_close {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  background-color: transparent;
+  border: none;
+  font-size: 25px !important;
+  cursor: pointer;
+  color: #aaa;
+  font-weight: 700;
+  padding: 0.25rem 0.25rem;
+}
+.youtube_popup_close:hover {
+  color: #000;
+}
+
+@media only screen and (max-width: 600px) {
+  .youtube_popup iframe {
+    min-width: 300px;
+  }
+}

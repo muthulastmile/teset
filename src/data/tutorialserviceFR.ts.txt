@@ -1,0 +1,160 @@
+import { Tutorial, TutorialFiltersNew } from "@/types/tutorial";
+
+interface FetchTutorialsParams {
+  category: string;
+  search: string;
+  filters: TutorialFiltersNew;
+}
+
+const mockTutorials: Tutorial[] = [
+  {
+    id: "1",
+    title: "Débuter avec Render AI",
+    description:
+      "Apprenez les bases de notre puissant outil Render AI pour la visualisation architecturale.",
+    thumbnail: "https://youtu.be/I-8ur3hBTnM?si=JzZic39pTzRjQCd7",
+    duration: 360,
+    difficulty: "Débutant",
+    category: "render",
+    views: 1500,
+    uploadDate: "2024-03-20T10:00:00Z",
+  },
+  // {
+  //   id: "2",
+  //   title: "Techniques d'éclairage avancées",
+  //   description:
+  //     "Maîtrisez les techniques d'éclairage avancées pour créer des rendus architecturaux impressionnants.",
+  //   thumbnail:
+  //     "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2940&auto=format&fit=crop",
+  //   duration: 480,
+  //   difficulty: "Avancé",
+  //   category: "render",
+  //   views: 2300,
+  //   uploadDate: "2024-03-19T15:30:00Z",
+  // },
+  {
+    id: "3",
+    title: "Maîtrise du text-to-image",
+    description:
+      "Transformez vos descriptions textuelles en visualisations architecturales impressionnantes.",
+    thumbnail: "https://youtu.be/ifiHl3GMqHg?si=VpcqOMeZXTV8b6dP",
+    duration: 420,
+    difficulty: "Intermédiaire",
+    category: "text-to-image",
+    views: 1800,
+    uploadDate: "2024-03-18T09:15:00Z",
+  },
+  {
+    id: "4",
+    title: "Bases de la redécoration d'intérieur",
+    description:
+      "Apprenez à transformer rapidement des espaces intérieurs à l'aide de nos outils IA.",
+    thumbnail: "https://youtu.be/24OYlFU0OO8?si=srjKbsiH6qt0Scnk",
+    duration: 300,
+    difficulty: "Débutant",
+    category: "redecoration",
+    views: 2100,
+    uploadDate: "2024-03-17T14:20:00Z",
+  },
+  {
+    id: "5",
+    title: "Pipeline du croquis au rendu",
+    description:
+      "Convertissez vos croquis à main levée en visualisations 3D professionnelles.",
+    thumbnail: "https://youtu.be/iXndC3Etk5o?si=_JYFInZPc2xIr55s",
+    duration: 450,
+    difficulty: "Intermédiaire",
+    category: "sketch",
+    views: 1600,
+    uploadDate: "2024-03-16T11:45:00Z",
+  },
+  // {
+  //   id: "6",
+  //   title: "Génération de plans d'étage",
+  //   description:
+  //     "Créez des plans d'étage efficaces et élégants à l'aide de l'IA.",
+  //   thumbnail:
+  //     "https://images.unsplash.com/photo-1616046229478-9901c5536a45?q=80&w=2940&auto=format&fit=crop",
+  //   duration: 390,
+  //   difficulty: "Débutant",
+  //   category: "floor",
+  //   views: 1900,
+  //   uploadDate: "2024-03-15T16:00:00Z",
+  // },
+  // {
+  //   id: "7",
+  //   title: "Techniques de textures murales",
+  //   description:
+  //     "Maîtrisez l'art de créer des textures et motifs muraux réalistes.",
+  //   thumbnail:
+  //     "https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=2940&auto=format&fit=crop",
+  //   duration: 330,
+  //   difficulty: "Avancé",
+  //   category: "wall",
+  //   views: 1700,
+  //   uploadDate: "2024-03-14T13:30:00Z",
+  // },
+  // {
+  //   id: "8",
+  //   title: "Matériaux photoréalistes",
+  //   description:
+  //     "Apprenez à créer et appliquer des matériaux photoréalistes à vos rendus.",
+  //   thumbnail:
+  //     "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?q=80&w=2940&auto=format&fit=crop",
+  //   duration: 420,
+  //   difficulty: "Avancé",
+  //   category: "render",
+  //   views: 2500,
+  //   uploadDate: "2024-03-13T10:15:00Z",
+  // },
+  {
+    id: "9",
+    title: "Transfert de style pour intérieurs",
+    description:
+      "Transformez les espaces intérieurs en appliquant différents styles architecturaux.",
+    thumbnail: "https://youtu.be/p1DRxjBDIME?si=LYsifE-MtSdMsDOj",
+    duration: 360,
+    difficulty: "Intermédiaire",
+    category: "text-to-image",
+    views: 2000,
+    uploadDate: "2024-03-12T09:45:00Z",
+  },
+  // {
+  //   id: "10",
+  //   title: "Transformations rapides de pièces",
+  //   description: "Apprenez des techniques rapides de transformation avec les outils IA.",
+  //   thumbnail:
+  //     "https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?q=80&w=2940&auto=format&fit=crop",
+  //   duration: 270,
+  //   difficulty: "Débutant",
+  //   category: "redecoration",
+  //   views: 1800,
+  //   uploadDate: "2024-03-11T14:20:00Z",
+  // },
+  {
+    id: "11",
+    title: "Du concept à la réalité",
+    description:
+      "Transformez des croquis conceptuels en rendus architecturaux détaillés.",
+    thumbnail: "https://youtu.be/ifiHl3GMqHg?si=LPEpvDRDFU0fkOLY",
+    duration: 480,
+    difficulty: "Avancé",
+    category: "sketch",
+    views: 1900,
+    uploadDate: "2024-03-10T11:30:00Z",
+  },
+  // {
+  //   id: "12",
+  //   title: "Planification intelligente d'espaces",
+  //   description:
+  //     "Optimisez les agencements d'espace avec des outils de planification IA.",
+  //   thumbnail:
+  //     "https://images.unsplash.com/photo-1618219944336-4e87f39076e4?q=80&w=2940&auto=format&fit=crop",
+  //   duration: 345,
+  //   difficulty: "Intermédiaire",
+  //   category: "floor",
+  //   views: 1700,
+  //   uploadDate: "2024-03-09T15:45:00Z",
+  // },
+];
+
