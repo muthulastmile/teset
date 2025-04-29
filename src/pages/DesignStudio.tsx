@@ -36,7 +36,7 @@ export default function DesignStudio() {
   const { mode, isRetouchEnabled } = useSelector(
     (state: RootState) => state.drawingCanvas
   );
-  console.log("mode", mode);
+
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -65,17 +65,16 @@ export default function DesignStudio() {
       objectUrl = photo;
     }
   }
-  
-  
+
   const [isFirstTime, setIsFirstTime] = useState(
     localStorage.getItem("firstTime") ? false : true
   );
-
 
   const [showYoutubePopUp, setShowYoutubePopUp] = useState(false);
   const [showFeedbackPopup, setShowFeedbackPopup] = useState(false);
   const [isPositive, setIsPositive] = useState(true);
   const [feedbackGiven, setIsFeedbackGiven] = useState(false);
+  const [dragged, setDragged] = useState(false);
 
   const handleShowYoutubePopUp = () => {
     setIsFirstTime(false);
@@ -96,7 +95,7 @@ export default function DesignStudio() {
   };
 
   const [scale, setScale] = useState(1);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [position, setPosition] = useState({x: 0, y: 0});
   const [dragging, setDragging] = useState(false);
   const [startPos, setStartPos] = useState({ x: 0, y: 0 });
 
@@ -111,6 +110,7 @@ export default function DesignStudio() {
   const handleMouseDown = (e: React.MouseEvent) => {
     if (mode === "drag") {
       setDragging(true);
+      setDragged(true);
       setStartPos({ x: e.clientX - position.x, y: e.clientY - position.y });
     }
   };
@@ -205,7 +205,7 @@ export default function DesignStudio() {
   return (
     <PrivateRouteLayout>
       <div
-        className={`${styles.designstudio} flex flex-col h-[100vh] w-full overflow-hidden`}
+        className={`${styles.designstudio} flex flex-col h-[100vh] w-full overflow-auto`}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
       >
@@ -225,64 +225,53 @@ export default function DesignStudio() {
               isPositive={isPositive}
             />
           )}
-          <div
-            className="flex justify-center items-center w-full md:h-full md:absolute md:top-0 relative min-h-[40%]"
-            onMouseDown={handleMouseDown}
-            style={{
-              cursor: mode === "drag" ? (dragging ? "grabbing" : "grab") : undefined,
-            }}
-          >
-            <DrawingCanvas
-              ref={drawingCanvasRef}
-              scale={scale}
-              setScale={setScale}
-              setPosition={setPosition}
-              position={position}
-              initialImage={
-                objectUrl !== null
-                  ? objectUrl
-                  : template === "wall-staging" && wallObjectUrl !== null
-                  ? wallObjectUrl
-                  : template === "floor-ai" && wallObjectUrl !== null
-                  ? wallObjectUrl
-                  : template === "text2image"
-                  ? "/images/text-to-image-bg-image.jpeg"
-                  : `/images/generationstyles/${style}.jpeg`
-              }
+          <div className="flex flex-col md:flex-row h-full">
+            <div
+              className="flex items-center justify-center w-full md:w-4/5 md:h-full relative min-h-[40%]"
+              onMouseDown={handleMouseDown}
               style={{
-                width: `${scale * 100}%`,
-                height: `${scale * 100}%`,
-                maxWidth: `${scale * 100}%`,
-                maxHeight: `${scale * 100}%`,
-                objectFit: "contain",
-                transform: `translate(${position.x}px, ${position.y}px) scale(${scale})`,
-                transformOrigin: "center",
+                cursor:
+                  mode === "drag"
+                    ? dragging
+                      ? "grabbing"
+                      : "grab"
+                    : undefined,
               }}
-              className="ml-0"
-            />
-
-            {/* <img
-              src={
-                objectUrl !== null
-                  ? objectUrl
-                  : template === "wall-staging" && wallObjectUrl !== null
-                  ? wallObjectUrl
-                  : template === "floor-ai" && wallObjectUrl !== null
-                  ? wallObjectUrl
-                  : template === "text2image"
-                  ? "/images/text-to-image-bg-image.jpeg"
-                  : `/images/generationstyles/${style}.jpeg`
-              }
-              alt="scandinavian style"
-              style={{
-                width: `${scale * 100}%`,
-                height: `${scale * 100}%`,
-                objectFit: "contain",
-                transform: `translate(${position.x}px, ${position.y}px) scale(${scale})`,
-                transformOrigin: "center",
-              }}
-              // className="lg:ml-[-10.5rem] ml-0"
-            /> */}
+            >
+              <DrawingCanvas
+                ref={drawingCanvasRef}
+                scale={scale}
+                setScale={setScale}
+                setPosition={setPosition}
+                position={position}
+                initialImage={
+                  objectUrl !== null
+                    ? objectUrl
+                    : template === "wall-staging" && wallObjectUrl !== null
+                    ? wallObjectUrl
+                    : template === "floor-ai" && wallObjectUrl !== null
+                    ? wallObjectUrl
+                    : template === "text2image"
+                    ? "/images/text-to-image-bg-image.jpeg"
+                    : `/images/generationstyles/${style}.jpeg`
+                }
+                style={{
+                  objectFit: "contain",
+                  transform: dragged
+                    ? `translate(${position.x}px, ${position.y}px) scale(${scale})`
+                    : `scale(${scale})`,
+                  transformOrigin: "center",
+                }}
+                className="ml-0"
+              />
+            </div>
+            <div className="md:w-1/5 w-full h-full z-10">
+              <GenerationRightSideBar
+                getDrawingCanvas={() => {
+                  return drawingCanvasRef.current?.getBlob();
+                }}
+              />
+            </div>
           </div>
           {template === "text2image" ||
           template === "wall-staging" ||
@@ -312,21 +301,16 @@ export default function DesignStudio() {
               />
             </div>
           )}
-          <GenerationRightSideBar
-            getDrawingCanvas={() => {
-              return drawingCanvasRef.current?.getBlob();
-            }}
-          />
           <div className="absolute top-4 lg:left-[20rem] md:left-[5rem] left-2 z-20">
             {renderBeforeAfter(template, image)}
           </div>
-          <div className="absolute top-4 lg:right-[30rem] md:right-[20rem] right-6 z-20">
+          <div className="absolute top-4 lg:right-[30rem] md:right-[20rem] right-6 z-30">
             {["+", "-"].map((option) => (
-                <button
-                  key={option}
-                  onClick={() => handleZoom(option)}
-                  className="px-3 py-[0.2rem] mr-1 bg-gray-200 rounded hover:bg-gray-300"
-                >
+              <button
+                key={option}
+                onClick={() => handleZoom(option)}
+                className="px-3 py-[0.2rem] mr-1 bg-gray-200 rounded hover:bg-gray-300"
+              >
                 {option}
               </button>
             ))}
