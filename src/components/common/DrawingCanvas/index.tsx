@@ -80,6 +80,23 @@ const DrawingCanvas = forwardRef(
       }
     }, [image, setScale, isMobile, setPosition]);
 
+    // Add new useEffect for handling window resize
+    useEffect(() => {
+      const handleResize = () => {
+        if (image) {
+          const designAreaWidth = window.innerWidth - (isMobile ? 100: 400);
+          setScale(designAreaWidth / image.width * 0.75);
+        }
+      };
+
+      window.addEventListener('resize', handleResize);
+      handleResize(); // Initial call
+
+      return () => {
+        window.removeEventListener('resize', handleResize);
+      };
+    }, [image, isMobile]);
+
     const dispatch = useDispatch();
     const { brushColor, brushSize, mode, lines } = useSelector(
       (state: RootState) => state.drawingCanvas

@@ -548,7 +548,7 @@ const GenerationSettingContainer = () => {
   };
 
   return (
-    <div className="flex flex-wrap md:flex-nowrap h-auto gap-x-4 min-w-[100%] items-center !justify-around py-[.1rem] md:px-16 px-0 md:rounded-[3rem] md:bg-white bg-[#a3a3a3dc] md:shadow-lg md:absolute md:bottom-8 md:left-[45%] md:-translate-x-1/2 md:min-w-[650px]">
+    <div className="flex flex-wrap md:flex-nowrap h-auto gap-x-4 min-w-[100%] items-center !justify-around py-[.1rem] md:px-16 px-0 md:rounded-[3rem] md:bg-white bg-[#a3a3a3dc] md:shadow-lg md:absolute md:bottom-8 md:left-[40%] md:-translate-x-1/2 md:min-w-[650px]">
       {contextHolder}
       {settingCardsData.map((settingCard) => (
         <SettingCard
