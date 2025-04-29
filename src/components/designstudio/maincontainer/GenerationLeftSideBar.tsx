@@ -41,7 +41,7 @@ const GenerationLeftSideBar = () => {
       : generationStyles;
   return (
     <div
-      className={`w-full md:w-[auto] overflow-y-hidden overflow-x-scroll flex md:flex-col md:gap-y-2 gap-x-2 md:pr-1 md:absolute md:left-1 md:top-16 md:h-[calc(100%-60px)] min-h-[4%] md:overflow-y-scroll ${styles.options_container} z-10`}
+      className={`w-full md:w-[auto] overflow-y-hidden overflow-x-scroll flex md:flex-col md:gap-y-2 gap-x-2 md:pr-1 md:absolute md:left-1 md:top-4 md:h-[95%] min-h-[4%] md:overflow-y-scroll ${styles.options_container} z-5`}
     >
       {styleList.map((style) => (
         <StyleSelectorCard key={style} generationStyle={style} />

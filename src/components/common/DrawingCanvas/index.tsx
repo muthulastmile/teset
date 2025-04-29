@@ -64,7 +64,7 @@ const DrawingCanvas = forwardRef(
         if (image) {
           const designScale = image.height > image.width 
             ? isMobile ? window.innerHeight * 0.4 / image.height * 0.75 : (window.innerHeight - 100) / image.height * 0.75 
-            : isMobile ? window.innerWidth / image.width * 0.5 : (window.innerWidth - 400) / image.width * 0.5;
+            : isMobile ? window.innerWidth / image.width * 0.75 : (window.innerWidth - 400) / image.width * 0.5;
           console.log(designScale);
           setScale(designScale);
         }

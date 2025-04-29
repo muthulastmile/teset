@@ -781,7 +781,7 @@ const GenerationRightSideBar = ({
   };
 
   return (
-    <div className="flex gap-x-3 md:py-4 py-1 px-2 md:bg-[#cfcfcfbe] bg-zinc-50 md:!h-full !h-auto w-auto overflow-hidden z-[5] min-w-[400px]">
+    <div className="flex gap-x-3 py-4 px-2 md:bg-[#cfcfcfbe] bg-zinc-50 md:absolute md:right-0 md:top-0 md:!h-full !h-[38vh] overflow-y-auto w-full md:w-[auto] overflow-hidden z-[5] md:min-w-[400px]">
       {contextHolder}
       <div className="flex flex-col justify-between h-full max-w-[100%] w-full">
         <div

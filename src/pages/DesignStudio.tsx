@@ -225,9 +225,9 @@ export default function DesignStudio() {
               isPositive={isPositive}
             />
           )}
-          <div className="flex flex-col md:flex-row h-full overflow-auto md:overflow-hidden">
+          <div className="flex flex-col md:flex-row h-full">
             <div
-              className="flex items-center justify-center w-full md:w-[calc(100%-400px)] md:h-full relative min-h-[40%]"
+              className="flex items-center justify-center w-full md:w-[calc(100%-400px)] md:h-full relative min-h-[38%]"
               onMouseDown={handleMouseDown}
               style={{
                 cursor:
@@ -304,7 +304,7 @@ export default function DesignStudio() {
                 />
               </div>
             )}
-            <div className="w-full md:w-[400px] h-full z-10">
+            <div className="w-full md:w-[400px] z-10">
               <GenerationRightSideBar
                 getDrawingCanvas={() => {
                   return drawingCanvasRef.current?.getBlob();

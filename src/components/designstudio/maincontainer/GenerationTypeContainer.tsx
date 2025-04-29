@@ -237,8 +237,8 @@ const GenerationTypeContainer = () => {
   const language = useSelector((state: RootState) => state.languageState);
   return (
     <Wrapper>
-      <div className="flex md:flex-col gap-4 flex-wrap justify-between">
-        <div className="flex gap-2 justify-between sm:w-auto w-full flex-wrap">
+      <div className="flex flex-col gap-4 flex-wrap justify-between">
+        <div className="flex gap-2 justify-between w-full">
           {generationTypeList1[language as Language].map(
             ({ typeTitle, hoverTitle, value }, indx) => (
               <GenerationTypeCard
@@ -251,7 +251,7 @@ const GenerationTypeContainer = () => {
             )
           )}
         </div>
-        <div className="flex gap-2 justify-between sm:w-auto w-full flex-wrap">
+        <div className="flex gap-2 justify-between w-full">
           {generationTypeList2[language as Language].map(
             ({ typeTitle, hoverTitle, value }, indx) => (
               <GenerationTypeCard
