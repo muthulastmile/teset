@@ -12,7 +12,7 @@ interface NavBarProps {
 const NavBar = ({ children }: NavBarProps) => {
   return (
     <div
-      className={`${styles.navbar} bg-white px-[1rem] py-[0.5rem] md:px-[2rem] relative`}
+      className={`${styles.navbar} bg-white px-[1rem] py-[0.5rem] md:px-[2rem] fixed top-0 z-30`}
     >
       <NavBarShowr />
       <NavBarLogo />

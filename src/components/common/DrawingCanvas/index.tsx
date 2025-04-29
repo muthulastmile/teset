@@ -49,7 +49,6 @@ const DrawingCanvas = forwardRef(
       onErase,
       style,
       className,
-      setPosition,
       setScale,
     }: DrawingCanvasProps,
     ref
@@ -59,33 +58,15 @@ const DrawingCanvas = forwardRef(
 
     const isMobile = useMediaQuery("(max-width: 768px)");
 
-    useEffect(() => {
-      const isVertical = image && image.height > image.width;
-
-      if (isVertical) {
-        const designAreaHeight = window.innerHeight - (isMobile ? 326 : 0);
-        const designAreaWidth = window.innerWidth - (isMobile ? 0 : 375);
-        const imageWidth = image?.width ?? designAreaWidth;
-        const imageHeight = image?.height ?? designAreaHeight;
-        const posy = (designAreaHeight - imageHeight - (isMobile ? 0 : 62)) / 2;
-        const posx = (designAreaWidth - imageWidth) / 2;
-        setPosition({ y: posy, x: posx });
-        setScale(1);
-      } else {
-        const designAreaWidth = window.innerWidth - (isMobile ? 0 : 375);
-        const imageWidth = image?.width ?? designAreaWidth;
-
-        const result = designAreaWidth / imageWidth;
-        setScale(result * 0.75);
-      }
-    }, [image, setScale, isMobile, setPosition]);
-
     // Add new useEffect for handling window resize
     useEffect(() => {
       const handleResize = () => {
         if (image) {
-          const designAreaWidth = window.innerWidth - (isMobile ? 100: 400);
-          setScale(designAreaWidth / image.width * 0.75);
+          const designScale = image.height > image.width 
+            ? isMobile ? window.innerHeight * 0.4 / image.height * 0.75 : (window.innerHeight - 100) / image.height * 0.75 
+            : isMobile ? window.innerWidth / image.width * 0.5 : (window.innerWidth - 400) / image.width * 0.5;
+          console.log(designScale);
+          setScale(designScale);
         }
       };
 
@@ -96,7 +77,7 @@ const DrawingCanvas = forwardRef(
         window.removeEventListener('resize', handleResize);
       };
     }, [image, isMobile]);
-
+    
     const dispatch = useDispatch();
     const { brushColor, brushSize, mode, lines } = useSelector(
       (state: RootState) => state.drawingCanvas
@@ -112,7 +93,9 @@ const DrawingCanvas = forwardRef(
       if (initialImage) {
         const img = new window.Image();
         img.src = initialImage;
-        img.onload = () => setImage(img);
+        img.onload = () => {
+          setImage(img);
+        };
       }
     }, [initialImage]);
 
